@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Simple test for Sudoku solver to isolate the issue
+Simple  test for Sudoku solvers to isolate the issue
 """
 
 from takeofftakeoff import SudokuSolver
