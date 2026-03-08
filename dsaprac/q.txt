@@ -1,0 +1,1 @@
+Your backend has an API endpoint that returns a customer's history. The response time grows noticeably as business adds more users. You inspect code and find nested loops scanning entire dataset.
