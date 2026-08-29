@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Vector embedding and cosine similarity pipeline">
+  <title>Embedding pipeline</title>
+  <desc>Question text becomes a 384-dimension vector; cosine similarity finds the closest stored question.</desc>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#131c31"/>
+    </linearGradient>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6ee7ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="380" fill="url(#bg3)"/>
+  <text x="600" y="36" font-family="Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0" text-anchor="middle">How a typed question becomes a 384-dimension vector</text>
+
+  <!-- question card -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="40" y="90" width="220" height="130" rx="14" fill="#1a2438" stroke="#fbbf24" stroke-width="2"/>
+    <text x="62" y="118" font-size="14" font-weight="700" fill="#fbbf24">Your question</text>
+    <text x="62" y="146" font-size="12.5" fill="#e2e8f0">"Design an LRU cache</text>
+    <text x="62" y="164" font-size="12.5" fill="#e2e8f0">with O(1) get and put</text>
+    <text x="62" y="182" font-size="12.5" fill="#e2e8f0">operations for a web</text>
+    <text x="62" y="200" font-size="12.5" fill="#e2e8f0">browser."</text>
+  </g>
+
+  <!-- model -->
+  <g font-family="Consolas, monospace">
+    <rect x="330" y="90" width="220" height="130" rx="14" fill="#1a2438" stroke="#22d3ee" stroke-width="2"/>
+    <text x="352" y="122" font-size="13.5" font-weight="700" fill="#22d3ee" font-family="Segoe UI, sans-serif">Embedding model</text>
+    <text x="352" y="150" font-size="12" fill="#e2e8f0">all-MiniLM-L6-v2</text>
+    <text x="352" y="172" font-size="12" fill="#94a3b8">12M params</text>
+    <text x="352" y="190" font-size="12" fill="#94a3b8">6 transformer layers</text>
+  </g>
+
+  <!-- vector bar -->
+  <g font-family="Consolas, monospace">
+    <text x="610" y="78" font-size="15" font-weight="700" fill="#a5f3fc" text-anchor="middle">q</text>
+    <rect x="565" y="92" width="90" height="230" rx="8" fill="#0f172a" stroke="#334155"/>
+    <rect x="573" y="100" width="74" height="16" rx="3" fill="#22d3ee"/>
+    <rect x="573" y="119" width="74" height="16" rx="3" fill="#4cc9f0"/>
+    <rect x="573" y="138" width="74" height="16" rx="3" fill="#6aa5f2"/>
+    <rect x="573" y="157" width="74" height="16" rx="3" fill="#8480f5"/>
+    <rect x="573" y="176" width="74" height="16" rx="3" fill="#9961f7"/>
+    <rect x="573" y="195" width="74" height="16" rx="3" fill="#a6440a" opacity="0"/>
+    <rect x="573" y="214" width="74" height="16" rx="3" fill="#8b5cf6"/>
+    <rect x="573" y="233" width="74" height="16" rx="3" fill="#7c6ef2"/>
+    <rect x="573" y="252" width="74" height="16" rx="3" fill="#6f7eef"/>
+    <rect x="573" y="271" width="74" height="16" rx="3" fill="#648feb"/>
+    <rect x="573" y="290" width="74" height="16" rx="3" fill="#5aa0e8"/>
+    <text x="610" y="344" font-size="13" font-weight="700" fill="#e2e8f0" text-anchor="middle">384 dims</text>
+  </g>
+
+  <!-- formula -->
+  <g font-family="Consolas, monospace">
+    <rect x="720" y="90" width="250" height="150" rx="14" fill="#1a2438" stroke="#34d399" stroke-width="2"/>
+    <text x="742" y="118" font-size="13.5" font-weight="700" fill="#34d399" font-family="Segoe UI, sans-serif">Match vs all 81 questions</text>
+    <text x="742" y="152" font-size="13" fill="#e2e8f0">cos(q, a) =</text>
+    <text x="742" y="196" font-size="14" fill="#a7f3d0">(q · a) / (||q|| · ||a||)</text>
+    <text x="742" y="222" font-size="12" fill="#94a3b8">argmax over a_1 .. a_81</text>
+  </g>
+
+  <!-- result -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="1040" y="90" width="140" height="150" rx="14" fill="#1a2438" stroke="#f472b6" stroke-width="2"/>
+    <text x="1062" y="118" font-size="13.5" font-weight="700" fill="#f472b6">Result</text>
+    <text x="1062" y="146" font-size="12" fill="#e2e8f0">Hash Map +</text>
+    <text x="1062" y="164" font-size="12" fill="#e2e8f0">Doubly Linked</text>
+    <text x="1062" y="182" font-size="12" fill="#e2e8f0">List</text>
+    <text x="1062" y="206" font-size="11.5" fill="#94a3b8">conf 0.86</text>
+  </g>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#6ee7ff" stroke-width="2.2" marker-end="url(#arrow3)">
+    <path d="M 260 155 L 322 155"/>
+    <path d="M 550 155 L 557 155"/>
+    <path d="M 655 155 L 712 155"/>
+    <path d="M 970 165 L 1032 165"/>
+  </g>
+
+  <g font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8">
+    <text x="272" y="178">encode</text>
+    <text x="668" y="178">compare</text>
+    <text x="988" y="150">picked</text>
+  </g>
+</svg>
